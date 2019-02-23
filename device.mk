@@ -25,3 +25,8 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/rootdir/ueventd.mt6755.rc:root/ueventd.mt6755.rc
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/rootdir/fstab.mt6755:root/fstab.mt6755
+
+# Permissions
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.xml:system/etc/permissions/android.hardware.touchscreen.multitouch.xml \
+    frameworks/native/data/etc/handheld_core_hardware.xml:system/etc/permissions/handheld_core_hardware.xml
