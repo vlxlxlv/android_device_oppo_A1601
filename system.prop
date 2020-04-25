@@ -67,3 +67,4 @@ ro.surface_flinger.vsync_event_phase_offset_ns=2000000
 ro.surface_flinger.vsync_sf_event_phase_offset_ns=6000000
 ro.surface_flinger.running_without_sync_framework=true
 debug.cpurend.vsync=false
+dalvik.vm.dex2oat64.enabled=true
