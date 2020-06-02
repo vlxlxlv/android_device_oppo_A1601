@@ -541,3 +541,6 @@ vendor/etc/.tp/.thermal_policy_01|e07c16481445034206dea9680711761cc2dd3127
 vendor/etc/.tp/.thermal_policy_02|727a07057ee1484576b63b9565e53832f1c66d69
 vendor/etc/.tp/thermal.conf|dc1513244b3e732c8d1b9412392b95f36b450cbd
 vendor/etc/.tp/thermal.off.conf|65b083eb7c8c4fb1d5af8f30178177fefb357401
+# Power
+vendor/bin/spm_loader|21f200e535201e1c017a765fa31437a9c33e12ec
+

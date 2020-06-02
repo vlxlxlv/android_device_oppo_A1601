@@ -185,3 +185,7 @@ PRODUCT_PACKAGES += \
     thermal.mt6755 \
     android.hardware.thermal@1.0-impl \
     android.hardware.thermal@1.0-service
+
+# Power HIDL (DT2W)
+PRODUCT_PACKAGES += \
+    android.hardware.power@1.0-service.A1601
