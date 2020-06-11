@@ -242,3 +242,9 @@ vendor/lib64/libbluetooth_relayer.so|8a17162c27171e28ab2e0f22b1190244b8f381d9
 vendor/lib64/libbluetoothem_mtk.so|9890841619a415458bf65941e6311e3634c6e3a4
 vendor/lib64/libbt-vendor.so|a2e99b81a943ca7ec5a9aa7acd026858f4bd8944
 
+# Bluetooth aptX
+lib/libaptX_encoder.so|936ce6029a5afbf6ad00d3526292b36f1c37cfd8
+lib/libaptXHD_encoder.so|a3be272203a737c65160e250e7df18f223926fea
+lib64/libaptX_encoder.so|0cebad28afcf29f931bdc2d24fce2730dc882ecf
+lib64/libaptXHD_encoder.so|75990ae671f3b945604dc26861531a47cca3d9a4
+
