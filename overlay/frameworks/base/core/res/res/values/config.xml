@@ -289,6 +289,7 @@
     <integer name="config_buttonBrightnessSettingDefault">255</integer>
 
     <!-- Double tap to wake -->
+    <bool name="config_supportDoubleTapWake">true</bool>
 
     <!-- Louder system/touch sound effects (+6 dB over default -6 dB) -->
     <integer name="config_soundEffectVolumeDb">0</integer>
