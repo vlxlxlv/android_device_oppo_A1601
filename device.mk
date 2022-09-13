@@ -23,3 +23,5 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/rootdir/init.mt6755.rc:root/init.mt6755.rc \
     $(DEVICE_PATH)/rootdir/init.mt6755.usb.rc:root/init.mt6755.usb.rc \
     $(DEVICE_PATH)/rootdir/ueventd.mt6755.rc:root/ueventd.mt6755.rc
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/rootdir/fstab.mt6755:root/fstab.mt6755
