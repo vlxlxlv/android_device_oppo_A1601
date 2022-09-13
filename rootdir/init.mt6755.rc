@@ -1,0 +1,174 @@
+import /init.mt6755.usb.rc
+import /init.mt6755.connectivity.rc
+import /init.mt6755.radio.rc
+import /init.mt6755.ims.rc
+
+on early-init
+    # Mount before atrace's late-init action assigns tracing permissions.
+    mount debugfs debugfs /sys/kernel/debug
+    restorecon /sys/power/state /sys/power/wakeup_count /sys/power/wake_lock /sys/power/wake_unlock
+    restorecon /sys/kernel/debug/tracing/trace_marker /sys/kernel/debug/wakeup_sources
+    restorecon /sys/bus/platform/drivers/dev_info/dev_info
+    restorecon_recursive /sys/devices/virtual/thermal
+
+on init
+    symlink /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name /dev/block/platform/mtk-msdc.0/by-name
+    mkdir /protect_f 0771 system system
+    mkdir /protect_s 0771 system system
+    mkdir /nvdata 0771 system system
+
+on fs
+    mount_all /fstab.mt6755
+
+# Start unencrypted services before synchronous connectivity startup actions.
+# Data setup is already complete when the boot event runs.
+on boot && property:ro.crypto.state=unencrypted
+    class_start main
+    class_start late_start
+
+on post-fs
+    # Seed every Android 10 profile after the stock boot-time CPU hotplug.
+    write /proc/hps/enabled 0
+    write /sys/devices/system/cpu/cpu0/online 1
+    write /sys/devices/system/cpu/cpu1/online 1
+    write /sys/devices/system/cpu/cpu2/online 1
+    write /sys/devices/system/cpu/cpu3/online 1
+    write /sys/devices/system/cpu/cpu4/online 1
+    write /sys/devices/system/cpu/cpu5/online 1
+    write /sys/devices/system/cpu/cpu6/online 1
+    write /sys/devices/system/cpu/cpu7/online 1
+    # This kernel needs explicit labels after cpufreq creates the CPU nodes.
+    restorecon_recursive /sys/devices/system/cpu
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/foreground/mems 0
+    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/background/mems 0
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/system-background/mems 0
+    write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/top-app/mems 0
+    write /dev/cpuset/audio-app/cpus 0-7
+    write /dev/cpuset/audio-app/mems 0
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/restricted/mems 0
+    # Let PPM enforce thermal core-count limits after the cpusets are seeded.
+    write /proc/hps/enabled 1
+
+on post-fs-data
+    # Set up DT2W before system_server sends the initial Power HAL feature.
+    chown system system /proc/touchpanel/double_tap_enable
+    chmod 0660 /proc/touchpanel/double_tap_enable
+    restorecon /sys/devices/virtual/BOOT/BOOT/boot/boot_mode /proc/driver/wmt_aee /proc/qcom_flash
+    # Complete stock calibration setup before the binderized audio HAL starts.
+    symlink /nvdata /data/nvram
+    mkdir /nvdata/media 0771 media audio
+    restorecon_recursive /nvdata
+    exec_start nvram_daemon
+    restorecon_recursive /nvdata
+    chmod 0644 /nvdata/APCFG/APRDEB/BT_Addr
+    chmod 0666 /dev/Vcodec
+    # Nodes used by the Sony graphics HALs with the existing OPPO kernel.
+    chown system graphics /dev/mali0
+    chmod 0666 /dev/mali0
+    chown system graphics /dev/ion
+    chmod 0666 /dev/ion
+    chown system graphics /dev/mtk_disp_mgr
+    chmod 0660 /dev/mtk_disp_mgr
+    chown system graphics /dev/mtk_disp
+    chmod 0660 /dev/mtk_disp
+    chown system graphics /dev/mtk_cmdq
+    chmod 0660 /dev/mtk_cmdq
+    chown system graphics /dev/m4u
+    chmod 0660 /dev/m4u
+    chown system graphics /dev/ged
+    chmod 0660 /dev/ged
+    chmod 0666 /dev/Vcodec
+    setrlimit 8 -1 -1
+    # NXP TFA9890 SmartPA I2C node for F1s speaker audio
+    chown root audio /dev/i2c0_tfa9890
+    chmod 0660 /dev/i2c0_tfa9890
+    # Trustonic MobiCore TEE & FPC1145 fingerprint directories/nodes
+    mkdir /data/app/mcRegistry 0775 system system
+    mkdir /data/app/mcRegistry/TbStorage 0775 system system
+    mkdir /data/templates 0770 system system
+    mkdir /data/calibration 0770 system system
+    restorecon_recursive /data/app/mcRegistry
+    restorecon_recursive /data/templates
+    restorecon_recursive /data/calibration
+    chmod 0600 /dev/mobicore
+    chown system system /dev/mobicore
+    chmod 0666 /dev/mobicore-user
+    chown system system /dev/mobicore-user
+    chmod 0660 /dev/mtk-kpd
+    chown system system /dev/mtk-kpd
+    chown system system /sys/devices/platform/fpc_irq.0/setup/deviceid
+    chown system system /sys/devices/platform/fpc_irq.0/setup/dst_pid
+    chown system system /sys/devices/platform/fpc_irq.0/setup/dst_signo
+    chown system system /sys/devices/platform/fpc_irq.0/setup/enabled
+    chown system system /sys/devices/platform/fpc_irq.0/setup/power_enable
+    chown system system /sys/devices/platform/fpc_irq.0/setup/sessionid
+    chown system system /sys/devices/platform/fpc_irq.0/setup/spi_enable_clk
+    chown system system /sys/devices/platform/fpc_irq.0/setup/ta_opened
+    chown system system /sys/devices/platform/fpc_irq.0/setup/test_trigger
+    chown system system /sys/devices/platform/fpc_irq.0/setup/wakelock
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/deviceid
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/dst_pid
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/dst_signo
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/enabled
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/power_enable
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/sessionid
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/spi_enable_clk
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/ta_opened
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/test_trigger
+    chmod 0660 /sys/devices/platform/fpc_irq.0/setup/wakelock
+    restorecon_recursive /sys/devices/platform/fpc_irq.0
+
+on boot
+    restorecon_recursive /sys/kernel/debug/ion/clients
+    # Use the kernel's LZ4 backend for compressed RAM swap.
+    write /sys/block/zram0/comp_algorithm lz4
+    swapon_all /fstab.mt6755
+    # The stock fuelgauge logger opens kmsg for writing as system.
+    chown root system /dev/kmsg
+    chmod 0620 /dev/kmsg
+    chown system system /sys/class/leds/lcd-backlight/brightness
+    chmod 0664 /sys/class/leds/lcd-backlight/brightness
+    chown system system /sys/class/leds/button-backlight/brightness
+    chmod 0664 /sys/class/leds/button-backlight/brightness
+    restorecon /data/vtservice.cleanup.server
+    chmod 0644 /nvdata/APCFG/APRDEB/BT_Addr
+    chmod 0666 /dev/Vcodec
+
+on property:service.nvram_init=Ready
+    chmod 0644 /nvdata/APCFG/APRDEB/BT_Addr
+    chmod 0666 /dev/Vcodec
+
+service charger /charger
+    class charger
+    seclabel u:r:charger:s0
+
+# The A37 calibration schema must be used with its existing NVRAM data.
+service nvram_daemon /vendor/bin/nvram_daemon
+    class core
+    user root
+    group system
+    disabled
+    oneshot
+
+# Matched stock daemon supplies the retained kernel battery algorithm.
+service fuelgauged /vendor/bin/fuelgauged
+    class main
+    user system
+    group system
+
+on charger
+    chown root system /dev/kmsg
+    chmod 0620 /dev/kmsg
+    start fuelgauged
+
+# Trustonic MobiCore TEE daemon for FPC1145 fingerprint
+service mobicore /system/bin/mcDriverDaemon -r /system/app/mcRegistry/020f0000000000000000000000000000.drbin -r /system/app/mcRegistry/05120000000000000000000000000000.drbin -r /system/app/mcRegistry/070b0000000000000000000000000000.drbin -r /system/app/mcRegistry/030b0000000000000000000000000000.drbin -r /system/app/mcRegistry/020b0000000000000000000000000000.drbin -r /system/app/mcRegistry/04020000000000000000000000000000.drbin
+    class core
+    user system
+    group system
+    oneshot
