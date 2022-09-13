@@ -125,3 +125,8 @@ SIM_COUNT := 2
 
 # LightHAL
 TARGET_PROVIDES_LIBLIGHT := true
+
+# Charger / Health
+BOARD_HAL_STATIC_LIBRARIES += libhealthd.mt6755
+BACKLIGHT_PATH := /sys/class/leds/lcd-backlight/brightness
+HEALTHD_BACKLIGHT_LEVEL := 100

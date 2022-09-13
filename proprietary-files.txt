@@ -528,3 +528,7 @@ vendor/lib64/volte_imsm.so|0d687c2d82952e525f06ce2be482ebe7aacf78f6
 # IMS (patched)
 vendor/lib/libvtmal.so|b0f8bf418abcbdd98e8954e1a7980828fa024067
 vendor/lib/libmal_simmngr.so|55307fec0d60c76dbd6183cd1daf56d87e3e7992
+# Battery
+lib/libfgauge.so:vendor/lib/libfgauge.so
+vendor/bin/fuelgauged|9781c800d2bd86bd3c2374b5f06e256f5b6c6e59
+
