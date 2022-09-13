@@ -435,3 +435,14 @@ vendor/lib64/libfprint-x64.so|db7b96d3ea9587e914aa577f58246d5689b8d709
 vendor/lib64/libteec.so|7dd1afd4a4f4cf700548ff2fe61825b518971c07
 vendor/lib64/libwidevinehdcpinfo.so|f9e1aeef13ed26c0b0055e099f525a020def3302
 
+# GPS
+vendor/bin/mnld|cf00beef553d71bca75bea45938804fc49d57994
+vendor/bin/mtk_agpsd|82883927718dc1865a089b718dc6e559e379604d
+vendor/bin/wifi2agps|81f12115c29a260845a9ad95650b09d0d5371a93
+vendor/etc/agps_profiles_conf2.xml|2b5c46b97251c205c08a5d805b22cec35cd532e9
+vendor/lib/hw/gps.mt6755.so|96020a46f55dc1993551178ccc7d6118fa4c448f
+vendor/lib64/hw/gps.mt6755.so|508cb249b8a6aac2be1d6bd30fd99b429631b615
+
+
+# GPS (patched)
+vendor/lib/libmnl.so|929d1f39f2501389743f9200549028be989b9be7

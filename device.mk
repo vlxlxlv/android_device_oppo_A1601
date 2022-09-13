@@ -123,3 +123,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.0-impl \
     android.hardware.drm@1.0-service
+
+# GPS
+PRODUCT_PACKAGES += \
+    libcurl \
+    android.hardware.gnss@1.0-impl \
+    android.hardware.gnss@1.0-service
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/rootdir/gps.rc:system/vendor/etc/init/gps.rc \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml

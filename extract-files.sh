@@ -157,6 +157,9 @@ function blob_fixup() {
             "${PATCHELF}" --remove-needed "libskia.so" "${2}"
             "${PATCHELF}" --page-size 4096 --replace-needed "libperfservicenative.so" "libshim_perf.so" "${2}"
             ;;
+        vendor/bin/mtk_agpsd)
+            rename_symbols "${2}" "SSLv3_client_method TLS_client_method" "SSLv3_server_method TLS_server_method"
+            ;;
         vendor/lib/hw/audio.primary.mt6755.so)
             "${PATCHELF}" "--page-size" "4096" "--add-needed" "libshim_atomic.so" "--add-needed" "mtklog.so" "${2}"
             ;;
