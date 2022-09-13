@@ -132,3 +132,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/rootdir/gps.rc:system/vendor/etc/init/gps.rc \
     frameworks/native/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml
+
+# Radio
+PRODUCT_PACKAGES += \
+    librilmtk \
+    mtk-ril
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/rootdir/init.mt6755.radio.rc:root/init.mt6755.radio.rc \
+    frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:system/vendor/etc/media_codecs_google_telephony.xml \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml

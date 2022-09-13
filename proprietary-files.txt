@@ -446,3 +446,39 @@ vendor/lib64/hw/gps.mt6755.so|508cb249b8a6aac2be1d6bd30fd99b429631b615
 
 # GPS (patched)
 vendor/lib/libmnl.so|929d1f39f2501389743f9200549028be989b9be7
+# Radio
+vendor/bin/ccci_fsd|cea14cd86949046fb8892821cafd35b823d64bd9
+vendor/bin/ccci_mdinit|812a3debdfc4a8cf3fecbc6ea4dc0f24ce46075f
+vendor/bin/gsm0710muxd|6546dddd47135ac952eb47a5e77c9fce493b6b74
+vendor/bin/gsm0710muxdmd2|c47a455915c97f57460e48802fb311a43d4f7f5b
+vendor/bin/md_ctrl|cbc904d8574ce5142ea0481e6cce214c65ec09a1
+vendor/bin/mtkrild|468ee30b2252a587d47b3130daa6063f6dd1003d
+vendor/bin/muxreport|a4a1a744be1873878a714a3caed440b8d9141f98
+vendor/bin/rilproxy|c918b946249c05d041af162bd43115188c81fcc3
+vendor/lib/libccci_util.so|727b31f8a7964031a931d0dc22da6f1a06ced145
+vendor/lib/libgas.so|5a079ab7c02b86c1a23b6be6d3c9ba6b78d0bb09
+vendor/lib/libratconfig.so|8c03ca4a5fbe523800901740216349d4b1a09e8c
+-vendor/lib/librilmtk.so|196659cc2d225c639b5e19edcae517bc53fb755e
+vendor/lib/librilproxy.so|a097d97549cf6a414031d278cca9361d9181a0a6
+vendor/lib/librilproxyutils.so|56e73f2a9ffdc587fed940edc14623a05abb1798
+vendor/lib/librilutilsmtk.so|bb15127f490955b78fb823890e3a24e4d961c06d
+vendor/lib/librrc.so|8da0984e9789a7549b08b8cbe32bba38c8d6f02c
+-vendor/lib/mtk-ril.so|768bec705b1a378751c9335bad693394fe1dcc64
+vendor/lib/mtk-rilproxy.so|b20c5cbb165d884baf71cc06a8b425ee12b8d8b7
+vendor/lib/vendor.mediatek.hardware.radio.deprecated@1.1.so|d2c8dd075f4a5e1c1df3535618f2f506ead1e199
+vendor/lib/vendor.mediatek.hardware.radio@1.1.so|519bc453854df3126c0b6278a42f93f8f9e94a6f
+vendor/lib64/libccci_util.so|b7952f95bf176fa0c2f52a32fa5e26ef9c8cf60e
+vendor/lib64/libgas.so|1a5bffb0302df1594ee211c5012cf309dbb2fbcc
+vendor/lib64/libratconfig.so|ab6a35c696cb9cb6f5c840ad32972d587e56d2c4
+vendor/lib64/librilproxy.so|f954ee85012aeb8cc49cad5f8dd81a3b3f73ef0e
+vendor/lib64/librilproxyutils.so|232cc82a4c4aa3956652f32bb4afffc035737032
+vendor/lib64/librilutilsmtk.so|4e19c5d9a9a5dde79dd0f5887fb6325746adddb0
+vendor/lib64/librrc.so|8f238d240db8ad441de13a89181bcda17aede10a
+vendor/lib64/mtk-rilproxy.so|e7e24c296bdb648aa984919d7bc7c42ca904a3da
+vendor/lib64/vendor.mediatek.hardware.radio.deprecated@1.1.so|a54c56c48b4eeb310acb56ec1d2e7b7efe0c83a6
+vendor/lib64/vendor.mediatek.hardware.radio@1.1.so|7f7d9e1808a286b24444ed6584fc3063fe812ada
+
+
+# Radio (patched)
+vendor/lib64/librilmtk.so|35419ced3898f517c98f406b66e475be57bf8c0b
+vendor/lib64/mtk-ril.so|fc44cf50417b4185e1c12a6c2816e88b9d25f52f

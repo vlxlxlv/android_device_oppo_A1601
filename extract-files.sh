@@ -138,6 +138,9 @@ function blob_fixup() {
         vendor/lib/libmtkcam_stdutils.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
             ;;
+        vendor/lib/mtk-rilproxy.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
         vendor/lib64/libaudiocomponentengine.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
             ;;
@@ -145,6 +148,9 @@ function blob_fixup() {
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
             ;;
         vendor/lib64/libmtkcam_stdutils.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
+        vendor/lib64/mtk-rilproxy.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
             ;;
         vendor/lib/hw/gralloc.mt6755.so)
