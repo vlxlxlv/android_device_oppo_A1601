@@ -532,3 +532,12 @@ vendor/lib/libmal_simmngr.so|55307fec0d60c76dbd6183cd1daf56d87e3e7992
 lib/libfgauge.so:vendor/lib/libfgauge.so
 vendor/bin/fuelgauged|9781c800d2bd86bd3c2374b5f06e256f5b6c6e59
 
+# Thermal
+vendor/bin/thermal_manager|32b64b1006e792eb3a878d508cae6d44e41e09e6
+vendor/etc/.tp/.ht120.mtc|d47fa80ecaae4a8f199cd0f38a822a25a73d3b4a
+vendor/etc/.tp/.thermal_meta.conf|32de5197263076b72329a111e203ff50ed55cdc8
+vendor/etc/.tp/.thermal_policy_00|81b77cbe061c89d07b19eb713019b926884b04ac
+vendor/etc/.tp/.thermal_policy_01|e07c16481445034206dea9680711761cc2dd3127
+vendor/etc/.tp/.thermal_policy_02|727a07057ee1484576b63b9565e53832f1c66d69
+vendor/etc/.tp/thermal.conf|dc1513244b3e732c8d1b9412392b95f36b450cbd
+vendor/etc/.tp/thermal.off.conf|65b083eb7c8c4fb1d5af8f30178177fefb357401

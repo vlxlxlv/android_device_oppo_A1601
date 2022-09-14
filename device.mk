@@ -179,3 +179,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     charger_res_images \
     android.hardware.health@1.0-impl
+
+# Thermal
+PRODUCT_PACKAGES += \
+    thermal.mt6755 \
+    android.hardware.thermal@1.0-impl \
+    android.hardware.thermal@1.0-service
