@@ -544,3 +544,9 @@ vendor/etc/.tp/thermal.off.conf|65b083eb7c8c4fb1d5af8f30178177fefb357401
 # Power
 vendor/bin/spm_loader|21f200e535201e1c017a765fa31437a9c33e12ec
 
+# Sensors
+vendor/bin/memsicd3416x|1d3aa6731bed403b793b9030b7ff0daad91eb0e6
+vendor/bin/msensord|5d844c6d1974a6428da6b2dfc84352b4bc5ecb49
+vendor/lib/hw/sensors.mt6755.so|9737dcdd1ecd5c0bebd642444a77c75703606f73
+vendor/lib64/hw/sensors.mt6755.so|4ce4a7d8e8b785545c905883efe01a8082f25266
+

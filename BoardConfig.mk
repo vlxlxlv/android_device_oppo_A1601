@@ -130,3 +130,6 @@ TARGET_PROVIDES_LIBLIGHT := true
 BOARD_HAL_STATIC_LIBRARIES += libhealthd.mt6755
 BACKLIGHT_PATH := /sys/class/leds/lcd-backlight/brightness
 HEALTHD_BACKLIGHT_LEVEL := 100
+
+# Sensors
+TARGET_USES_CUSTOM_SENSORS_SERVICE_RC := true
