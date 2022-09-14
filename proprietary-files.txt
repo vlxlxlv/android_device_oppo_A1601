@@ -121,3 +121,7 @@ vendor/lib64/libstlport.so|a24e9f14377a0da0de63106cb95b1e8284db2842
 vendor/lib64/libui_ext.so|57df9eb1a1911dcaeaf89f08de139fb5c7e669c5
 vendor/lib64/vendor.mediatek.hardware.pq@2.0.so|1e78f5094ef44bc44ce4749112c54fa5d4ef5a29
 
+
+# Memtrack (patched)
+vendor/lib/hw/memtrack.mt6755.so|5d0f7fc84fb530ba8c22ca605935204472a9e604
+vendor/lib64/hw/memtrack.mt6755.so|aaa2835eecdf6f62b7a721e8925f009d87962c4b
