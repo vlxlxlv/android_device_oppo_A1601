@@ -8,3 +8,7 @@ DEVICE_PATH := device/oppo/A1601
 
 # Vendor
 $(call inherit-product, vendor/oppo/A1601/A1601-vendor.mk)
+
+# Manifest
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/manifest.xml:system/vendor/manifest.xml
