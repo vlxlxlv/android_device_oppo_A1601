@@ -33,3 +33,16 @@ TARGET_FLATTEN_APEX := true
 BOARD_ROOT_EXTRA_FOLDERS += nvdata persistent protect_f protect_s
 TARGET_USES_LEGACY_ADB_INTERFACE := true
 TARGET_USES_CUSTOM_HAL_SERVICE_RC := true
+
+# Kernel
+BOARD_USES_FULL_RECOVERY_IMAGE := true
+BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
+BOARD_KERNEL_BASE := 0x40078000
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
+BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x04f88000 --second_offset 0x00e88000 --tags_offset 0x03f88000
+TARGET_KERNEL_ARCH := arm64
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
+TARGET_KERNEL_SOURCE := kernel/oppo/mt6750
+TARGET_KERNEL_CONFIG := oppo6750_15131_defconfig
+KERNEL_TOOLCHAIN := $(abspath prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin)
