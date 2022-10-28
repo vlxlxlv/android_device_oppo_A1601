@@ -7,3 +7,8 @@ qemu.hw.mainkeys=1
 persist.sys.usb.config=mtp,adb
 ro.sys.sdcardfs=true
 ro.adb.secure=0
+
+# USB gadget
+ro.adb.nonblocking_ffs=false
+persist.adb.nonblocking_ffs=0
+sys.usb.ffs.aio_compat=1
