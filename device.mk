@@ -150,3 +150,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/permissions/privapp-permissions-ims.xml:system/etc/permissions/privapp-permissions-ims.xml \
     $(DEVICE_PATH)/hidl/ims/init.mt6755.ims.rc:root/init.mt6755.ims.rc
+
+# USB
+PRODUCT_PACKAGES += \
+    android.hardware.usb@1.0-service
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml
