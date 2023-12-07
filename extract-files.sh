@@ -53,6 +53,45 @@ if [ -z "${SRC}" ]; then
     SRC="adb"
 fi
 
+function rename_symbols() {
+    local target="$1"
+    shift
+    local map_file
+    map_file=$(mktemp)
+    printf '%s\n' "$@" > "${map_file}"
+    "${PATCHELF}" --page-size 4096 --rename-dynamic-symbols "${map_file}" "${target}"
+    rm -f "${map_file}"
+}
+
+function blob_fixup() {
+    case "${1}" in
+        vendor/lib/libgui_ext.so | \
+        vendor/lib/libui_ext.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "mtkui.so" "${2}"
+            ;;
+        vendor/lib/egl/libGLES_mali.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_atomic.so" "${2}"
+            ;;
+        vendor/lib/libgpu_aux.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_atomic.so" "${2}"
+            ;;
+        vendor/lib64/egl/libGLES_mali.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_atomic.so" "${2}"
+            ;;
+        vendor/lib64/libgpu_aux.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_atomic.so" "${2}"
+            ;;
+        vendor/lib/hw/gralloc.mt6755.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
+        vendor/lib64/hw/gralloc.mt6755.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
+    esac
+}
+
 # Initialize the helper
 setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}" false "${CLEAN_VENDOR}"
 
