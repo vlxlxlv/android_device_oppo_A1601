@@ -83,11 +83,20 @@ function blob_fixup() {
         vendor/lib64/libgpu_aux.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libshim_atomic.so" "${2}"
             ;;
+        vendor/lib/libaudiocomponentengine.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
+        vendor/lib64/libaudiocomponentengine.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
         vendor/lib/hw/gralloc.mt6755.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
             ;;
         vendor/lib64/hw/gralloc.mt6755.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
+        vendor/lib/hw/audio.primary.mt6755.so)
+            "${PATCHELF}" "--page-size" "4096" "--add-needed" "libshim_atomic.so" "--add-needed" "mtklog.so" "${2}"
             ;;
     esac
 }
