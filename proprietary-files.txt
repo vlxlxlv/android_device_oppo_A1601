@@ -558,3 +558,22 @@ vendor/usr/keylayout/ACCDET.kl|8adff1e73dffd905fb8269a295c637bf0fa64a36
 vendor/usr/keylayout/mtk-tpd-kpd.kl|14690f68722f029d3180cb467e480cc7dc7c5232
 vendor/usr/keylayout/mtk-tpd.kl|e1f8f9b2591a3e43b98e409df90599030c905c1a
 
+# NVRAM
+lib/libnvram_daemon_callback.so:vendor/lib/libnvram_daemon_callback.so
+lib64/libnvram_daemon_callback.so:vendor/lib64/libnvram_daemon_callback.so
+vendor/bin/nvram_daemon|2eabf40574629f311d14677fed95ee412ba5f165
+vendor/lib/libcustom_nvram.so|5bed8e1137e6d2f635ddc7278c4e036a82b8cf72
+vendor/lib/libfile_op.so|05390b4ba0f0121d60889d32ab6311f2517c2c20
+vendor/lib/libhwm.so|cb0ff2a9cd7382b1376479dc504ed9fea2be0ec1
+vendor/lib/libnvram.so|26045d1e3ac9aeb226050a8a9857180def556145
+vendor/lib/libnvram_platform.so|4df888251a8ad97ce313634543265594ca2e9d47
+vendor/lib/libnvram_sec.so|c02c9d1005afa6de8cf52a220fb159bb2424e88d
+vendor/lib/libnvramagentclient.so|70ea03c705f28b048e9ef61a2743538bfeb3fbff
+vendor/lib64/libcustom_nvram.so|63c3f13be0fe02ab4e548c2a22991b35859a0272
+vendor/lib64/libfile_op.so|36c7e459121ab4572dcc301443519f2b0655817a
+vendor/lib64/libhwm.so|3ebd2d524063135f60157b51c9874a4b1768c0fb
+vendor/lib64/libnvram.so|412e98f07cbe6fc4706d0c052be80da541265938
+vendor/lib64/libnvram_platform.so|a3f24098410a7c2ca0a1c7988167600f13c5a5bd
+vendor/lib64/libnvram_sec.so|97ccb8efaf5d131467333c7d3e0e549594511578
+vendor/lib64/libnvramagentclient.so|8d87cd62ae6661e5f93b0c2556324881b9363df0
+
