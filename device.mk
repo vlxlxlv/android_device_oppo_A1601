@@ -81,3 +81,21 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/rootdir/android.hardware.bluetooth@1.0-service.rc:system/vendor/etc/init/android.hardware.bluetooth@1.0-service.rc \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:system/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:system/etc/permissions/android.hardware.bluetooth_le.xml
+
+# Wi-Fi
+PRODUCT_PACKAGES += \
+    hostapd \
+    lib_driver_cmd_mt66xx \
+    libwpa_client \
+    wpa_supplicant \
+    android.hardware.wifi@1.0-service
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/wifi/p2p_supplicant_overlay.conf:system/vendor/etc/wifi/p2p_supplicant_overlay.conf \
+    $(DEVICE_PATH)/configs/wifi/wpa_supplicant.conf:system/vendor/etc/wifi/wpa_supplicant.conf \
+    $(DEVICE_PATH)/configs/wifi/wpa_supplicant_overlay.conf:system/vendor/etc/wifi/wpa_supplicant_overlay.conf \
+    $(DEVICE_PATH)/rootdir/android.hardware.wifi@1.0-service.rc:system/vendor/etc/init/android.hardware.wifi@1.0-service.rc \
+    $(DEVICE_PATH)/rootdir/init.mt6755.connectivity.rc:root/init.mt6755.connectivity.rc \
+    frameworks/native/data/etc/android.hardware.wifi.direct.xml:system/etc/permissions/android.hardware.wifi.direct.xml \
+    frameworks/native/data/etc/android.hardware.wifi.xml:system/etc/permissions/android.hardware.wifi.xml
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.boot.wificountrycode=00

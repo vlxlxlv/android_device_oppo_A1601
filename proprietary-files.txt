@@ -248,3 +248,7 @@ lib/libaptXHD_encoder.so|a3be272203a737c65160e250e7df18f223926fea
 lib64/libaptX_encoder.so|0cebad28afcf29f931bdc2d24fce2730dc882ecf
 lib64/libaptXHD_encoder.so|75990ae671f3b945604dc26861531a47cca3d9a4
 
+# Connectivity
+vendor/bin/wmt_launcher|84803740cb95ac6bc4ec829682019abb54fd61e0
+vendor/bin/wmt_loader|10e9e85fd908d206a7ea315e11460d64d8274f56
+
