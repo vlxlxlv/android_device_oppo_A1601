@@ -226,3 +226,19 @@ vendor/lib64/libspeech_enh_lib.so|453ee82b1040033d44346c8f581d67a5fcf699cd
 # Audio (patched)
 vendor/lib/libblisrc32.so|e87e8c8ace8d2228558110395da3cc30ae908d60
 vendor/lib64/hw/audio.primary.mt6755.so|e0a42fb505c1099f6ad6cf3aba7914b054ba976d
+# Bluetooth
+vendor/etc/bluetooth/bt_did.conf|0ac052fd71ebc73993f9b7c9b2026da50e810485
+vendor/etc/bluetooth/bt_stack.conf|d50390e52868e1cf9958d0e3c905879eef8733b9
+vendor/etc/bluetooth/bt_stack.conf.debug|6a0cb2f794a4bc712c3318a5229d99d6ff246e18
+vendor/etc/bluetooth/bt_stack.conf.sqc|db30facb9fd65c74e7b427dab7e14d23fcc0a864
+vendor/lib/libbluetooth_mtk.so|41311313924fd44012d903418dcc36a27264656f
+vendor/lib/libbluetooth_mtk_pure.so|ecfd00b57bda0cc09e20422322d6d4c5e65c4f9c
+vendor/lib/libbluetooth_relayer.so|e2cf9bf0d0f8c3130049c2890486e1764fffaee5
+vendor/lib/libbluetoothem_mtk.so|31a7be2a643cd731dc3c24bec46d400d779b8f22
+vendor/lib/libbt-vendor.so|8b022e021035272e8a71e4dc13f54875d9e0bdd3
+vendor/lib64/libbluetooth_mtk.so|fc878899c05d5e5c5dff3a469ca6f8df07424caa
+vendor/lib64/libbluetooth_mtk_pure.so|f1fc7278b6b7933ddca94da78afbdcedadd8f72b
+vendor/lib64/libbluetooth_relayer.so|8a17162c27171e28ab2e0f22b1190244b8f381d9
+vendor/lib64/libbluetoothem_mtk.so|9890841619a415458bf65941e6311e3634c6e3a4
+vendor/lib64/libbt-vendor.so|a2e99b81a943ca7ec5a9aa7acd026858f4bd8944
+
