@@ -1,0 +1,27 @@
+# device specific syscalls (MTK MT6750/MT6755 OMX + BWC + Vcodec)
+# extension of services/mediacodec/minijail/seccomp_policy/mediacodec-seccomp-arm.policy
+sysinfo: 1
+fsync: 1
+fdatasync: 1
+flock: 1
+fchownat: 1
+fchmodat: 1
+mkdirat: 1
+mlock: 1
+munlock: 1
+pselect6: 1
+eventfd2: 1
+sendto: 1
+recvfrom: 1
+setsockopt: 1
+setrlimit: 1
+getpriority: 1
+setpriority: 1
+sched_getparam: 1
+sched_setparam: 1
+sched_getscheduler: 1
+sched_setscheduler: 1
+sched_get_priority_min: 1
+sched_get_priority_max: 1
+sched_getaffinity: 1
+sched_setaffinity: 1

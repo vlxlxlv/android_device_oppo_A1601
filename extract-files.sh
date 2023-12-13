@@ -92,6 +92,7 @@ function blob_fixup() {
         vendor/lib/libmmsdkservice.feature.so | \
         vendor/lib/libmmsdkservice.so | \
         vendor/lib/libmtk_mmutils.so | \
+        vendor/lib/libMtkOmxVenc.so | \
         vendor/lib/libgui_ext.so | \
         vendor/lib/libui_ext.so)
             "${PATCHELF}" --page-size 4096 --add-needed "mtkui.so" "${2}"
@@ -123,6 +124,14 @@ function blob_fixup() {
         vendor/lib/libcam_utils.so)
             "${PATCHELF}" "--page-size" "4096" "--add-needed" "mtkui.so" "--add-needed" "libutilscallstack.so" "${2}"
             ;;
+        vendor/lib/libpqservice.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_binder.so" "${2}"
+            "${PATCHELF}" --page-size 4096 --add-needed "mtklog.so" "${2}"
+            ;;
+        vendor/lib64/libpqservice.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_binder.so" "${2}"
+            "${PATCHELF}" --page-size 4096 --add-needed "mtklog.so" "${2}"
+            ;;
         vendor/lib/libaudiocomponentengine.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
             ;;
@@ -150,6 +159,10 @@ function blob_fixup() {
             ;;
         vendor/lib/hw/audio.primary.mt6755.so)
             "${PATCHELF}" "--page-size" "4096" "--add-needed" "libshim_atomic.so" "--add-needed" "mtklog.so" "${2}"
+            ;;
+        vendor/lib/libMtkOmxVdec.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "mtkui.so" "${2}"
+            "${PATCHELF}" --remove-needed "libstagefright.so" "${2}"
             ;;
     esac
 }
