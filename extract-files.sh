@@ -65,9 +65,39 @@ function rename_symbols() {
 
 function blob_fixup() {
     case "${1}" in
+        vendor/lib/libCustomFeature.so | \
+        vendor/lib/libcam.camnode.so | \
+        vendor/lib/libcam.camshot.so | \
+        vendor/lib/libcam.client.so | \
+        vendor/lib/libcam.device1.so | \
+        vendor/lib/libcam.device3.so | \
+        vendor/lib/libcam.hal3a.v3.so | \
+        vendor/lib/libcam.halsensor.so | \
+        vendor/lib/libcam.iopipe.so | \
+        vendor/lib/libcam.sdkclient.so | \
+        vendor/lib/libcam.utils.cpuctrl.so | \
+        vendor/lib/libcam.utils.sensorlistener.so | \
+        vendor/lib/libcam3_app.so | \
+        vendor/lib/libcam3_hwnode.so | \
+        vendor/lib/libcam3_hwpipeline.so | \
+        vendor/lib/libcam3_pipeline.so | \
+        vendor/lib/libcam3_utils.so | \
+        vendor/lib/libcamdrv.so | \
+        vendor/lib/libcameracustom.so | \
+        vendor/lib/libfeatureio.so | \
+        vendor/lib/libfeatureiodrv.so | \
+        vendor/lib/libhdrproc.so | \
+        vendor/lib/libimageio.so | \
+        vendor/lib/libimageio_plat_drv.so | \
+        vendor/lib/libmmsdkservice.feature.so | \
+        vendor/lib/libmmsdkservice.so | \
+        vendor/lib/libmtk_mmutils.so | \
         vendor/lib/libgui_ext.so | \
         vendor/lib/libui_ext.so)
             "${PATCHELF}" --page-size 4096 --add-needed "mtkui.so" "${2}"
+            ;;
+        vendor/lib/libSwJpgCodec.so)
+            rename_symbols "${2}" "jpeg_destroy_decompress jpeg_destroy_decompress_MTK" "jpeg_read_header jpeg_read_header_MTK" "jpeg_start_decompress jpeg_start_decompress_MTK" "jpeg_finish_decompress jpeg_finish_decompress_MTK" "jpeg_read_scanlines jpeg_read_scanlines_MTK" "jpeg_std_error jpeg_std_error_MTK" "jpeg_CreateDecompress jpeg_CreateDecompress_MTK" "jpeg_destroy jpeg_destroy_MTK"
             ;;
         vendor/lib/egl/libGLES_mali.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
@@ -83,10 +113,29 @@ function blob_fixup() {
         vendor/lib64/libgpu_aux.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libshim_atomic.so" "${2}"
             ;;
+        vendor/lib/libJpgEncPipe.so)
+            "${PATCHELF}" "--page-size" "4096" "--add-needed" "mtkui.so" "--add-needed" "libshim_jpeg.so" "${2}"
+            ;;
+        vendor/lib/libcam.camadapter.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "mtkui.so" "${2}"
+            "${PATCHELF}" --remove-needed "libskia.so" "${2}"
+            ;;
+        vendor/lib/libcam_utils.so)
+            "${PATCHELF}" "--page-size" "4096" "--add-needed" "mtkui.so" "--add-needed" "libutilscallstack.so" "${2}"
+            ;;
         vendor/lib/libaudiocomponentengine.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
             ;;
+        vendor/lib/libmtkcam_stdutils.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
         vendor/lib64/libaudiocomponentengine.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
+        vendor/lib64/libcam_utils.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
+        vendor/lib64/libmtkcam_stdutils.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
             ;;
         vendor/lib/hw/gralloc.mt6755.so)
@@ -94,6 +143,10 @@ function blob_fixup() {
             ;;
         vendor/lib64/hw/gralloc.mt6755.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            ;;
+        vendor/lib64/libcam.camadapter.so)
+            "${PATCHELF}" --remove-needed "libskia.so" "${2}"
+            "${PATCHELF}" --page-size 4096 --replace-needed "libperfservicenative.so" "libshim_perf.so" "${2}"
             ;;
         vendor/lib/hw/audio.primary.mt6755.so)
             "${PATCHELF}" "--page-size" "4096" "--add-needed" "libshim_atomic.so" "--add-needed" "mtklog.so" "${2}"

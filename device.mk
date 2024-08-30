@@ -99,3 +99,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:system/etc/permissions/android.hardware.wifi.xml
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.boot.wificountrycode=00
+
+# Camera
+PRODUCT_PACKAGES += \
+    Snap \
+    android.hardware.camera.provider@2.4-impl
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/rootdir/mediaserver.rc:system/etc/init/mediaserver.rc \
+    $(DEVICE_PATH)/rootdir/pq.rc:system/vendor/etc/init/pq.rc \
+    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml
