@@ -12,3 +12,8 @@ ro.adb.secure=0
 ro.adb.nonblocking_ffs=false
 persist.adb.nonblocking_ffs=0
 sys.usb.ffs.aio_compat=1
+
+# Audio
+ro.hardware.audio.r_submix=default
+ro.hardware.audio.usb=default
+audio.perfservice.bypass=1
