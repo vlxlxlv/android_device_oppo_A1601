@@ -47,3 +47,14 @@ ro.mtk_volte_support=1
 persist.mtk_ims_support=1
 persist.mtk_volte_support=1
 persist.volte_enabled_by_hw=1
+
+# Media & Camera
+persist.media.treble_omx=false
+debug.stagefright.ccodec=4
+debug.stagefright.omx_default_rank=0
+debug.stagefright.omx_default_rank.sw-audio=1
+log.tag.mHalFDVT=W
+log.tag.MDP=W
+log.tag.RILMUXD=I
+log.tag.RILC=I
+debug.swnr.enable=0
