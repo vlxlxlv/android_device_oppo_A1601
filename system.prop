@@ -1,0 +1,9 @@
+# A1601 display and legacy USB gadget.
+ro.sf.lcd_density=320
+ro.opengles.version=196610
+ro.sf.hwrotation=0
+debug.hwui.render_dirty_regions=false
+qemu.hw.mainkeys=1
+persist.sys.usb.config=mtp,adb
+ro.sys.sdcardfs=true
+ro.adb.secure=0
