@@ -1,0 +1,4 @@
+# Discovery and read-only reporting of the actual MTK thermal zones/trips.
+type a1601_sysfs_thermal, fs_type, sysfs_type;
+allow hal_thermal_default a1601_sysfs_thermal:dir { getattr open read search };
+allow hal_thermal_default a1601_sysfs_thermal:file { getattr open read };
