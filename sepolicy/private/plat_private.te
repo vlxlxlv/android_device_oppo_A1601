@@ -18,3 +18,5 @@ allow shared_relro appdomain_tmpfs:file r_file_perms;
 allow network_stack appdomain_tmpfs:file r_file_perms;
 allow bluetooth appdomain_tmpfs:file r_file_perms;
 allow radio appdomain_tmpfs:file r_file_perms;
+
+allow hal_graphics_allocator_server ashmem_device_service:service_manager find;

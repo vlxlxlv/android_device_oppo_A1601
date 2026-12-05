@@ -15,3 +15,6 @@ allow hal_power_default a1601_proc_dt2w:file rw_file_perms;
 allow init a1601_proc_dt2w:file setattr;
 
 allow hal_light_default sysfs:file rw_file_perms;
+
+allow hal_graphics_allocator_default ashmemd:binder call;
+allow hal_graphics_allocator_default servicemanager:binder call;
