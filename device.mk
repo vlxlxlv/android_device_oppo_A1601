@@ -161,3 +161,16 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
+
+# Lights
+PRODUCT_PACKAGES += \
+    lights.mt6755 \
+    android.hardware.light@2.0-impl \
+    android.hardware.light@2.0-service
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/rootdir/lights.rc:system/vendor/etc/init/lights.rc
+
+# Vibrator HIDL
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator@1.0-impl \
+    android.hardware.vibrator@1.0-service
