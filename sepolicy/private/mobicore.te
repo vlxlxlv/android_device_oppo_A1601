@@ -1,0 +1,17 @@
+# The retained Trustonic daemon lives on /system and serves the FPC HAL.
+type a1601_mobicore, domain, coredomain;
+type a1601_mobicore_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(a1601_mobicore)
+
+type a1601_mobicore_data_file, file_type, data_file_type, core_data_file_type;
+allow a1601_mobicore tee_device:chr_file rw_file_perms;
+allow a1601_mobicore apk_data_file:dir search;
+allow a1601_mobicore a1601_mobicore_data_file:dir create_dir_perms;
+allow a1601_mobicore a1601_mobicore_data_file:file create_file_perms;
+allow a1601_mobicore self:unix_stream_socket create_stream_socket_perms;
+allow a1601_mobicore self:netlink_socket create_socket_perms_no_ioctl;
+allow hal_fingerprint_server a1601_mobicore:unix_stream_socket connectto;
+allow system_server a1601_mobicore_data_file:dir getattr;
+allow installd a1601_mobicore_data_file:dir r_dir_perms;
+allow system_server a1601_mobicore_data_file:dir r_dir_perms;
+allow a1601_mobicore proc_stat:file r_file_perms;
