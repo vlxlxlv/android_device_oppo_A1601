@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default for Settings.Global.DEVICE_NAME $1=MODEL -->
+    <string name="def_device_name_simple">OPPO F1s</string>
+    <integer name="def_screen_off_timeout">1800000</integer>
+</resources>
