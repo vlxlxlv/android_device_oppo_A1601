@@ -9,3 +9,7 @@ allow healthd sysfs:file r_file_perms;
 
 type a1601_adb_device, dev_type;
 allow adbd a1601_adb_device:chr_file rw_file_perms;
+
+type a1601_proc_dt2w, fs_type, proc_type;
+allow hal_power_default a1601_proc_dt2w:file rw_file_perms;
+allow init a1601_proc_dt2w:file setattr;
