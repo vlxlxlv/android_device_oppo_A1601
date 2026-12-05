@@ -16,3 +16,14 @@ allow mediaserver a1601_pq_service:service_manager find;
 binder_call(mediaserver, a1601_pq)
 allow mediacodec a1601_pq_service:service_manager find;
 binder_call(mediacodec, a1601_pq)
+
+type a1601_volte_stack, domain, mtkimsmddomain;
+type a1601_volte_stack_exec, exec_type, file_type, vendor_file_type;
+init_daemon_domain(a1601_volte_stack)
+net_domain(a1601_volte_stack)
+allow a1601_volte_stack self:capability { setuid setgid };
+
+type a1601_volte_stack_socket, file_type;
+allow { a1601_volte_stack volte_ua volte_imcb } a1601_volte_stack_socket:sock_file write;
+allow { a1601_volte_stack volte_ua volte_imcb } a1601_volte_stack:unix_stream_socket connectto;
+unix_socket_connect(radio, rild_ims, rild)

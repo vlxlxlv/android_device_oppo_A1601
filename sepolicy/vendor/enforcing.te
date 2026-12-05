@@ -111,3 +111,8 @@ allow ccci_mdinit mdlog_data_file:dir search;
 
 allow rild rild_socket:sock_file write;
 allow rild rild2_socket:sock_file write;
+
+allow volte_imcb sysfs_ccci:dir search;
+allow volte_imcb sysfs_ccci:file r_file_perms;
+type a1601_ccci_ims_device, dev_type;
+allow volte_imcb a1601_ccci_ims_device:chr_file { getattr open read write };
