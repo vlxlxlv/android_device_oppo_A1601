@@ -75,3 +75,9 @@ allow hal_audio_default nvram_device:blk_file rw_file_perms;
 allow hal_audio_default sysfs_boot_mode:file r_file_perms;
 allow hal_audio_default sysfs_ccci:dir search;
 allow hal_audio_default sysfs_ccci:file r_file_perms;
+
+allow hal_bluetooth_default device:chr_file getattr;
+allow hal_bluetooth_default stpbt_device:chr_file rw_file_perms;
+allow hal_bluetooth_default nvdata_file:lnk_file read;
+allow hal_bluetooth_default nvdata_file:dir search;
+allow hal_bluetooth_default nvdata_file:file r_file_perms;
