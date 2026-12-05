@@ -1,3 +1,6 @@
 # Device-specific SELinux rules for OPPO F1s (A1601) Enforcing
 
 type proc_last_kmsg, fs_type, proc_type;
+
+allow init proc_hps:file { write open };
+allow init sysfs_ccci:file setattr;

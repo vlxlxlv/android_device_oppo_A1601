@@ -1,0 +1,4 @@
+allow init sysfs:file { write open setattr read };
+allow init proc:file { ioctl write setattr };
+allow init hwservicemanager:binder { call transfer };
+allow init init:netlink_socket create_socket_perms_no_ioctl;
