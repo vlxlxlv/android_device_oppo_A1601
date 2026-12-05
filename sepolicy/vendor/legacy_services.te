@@ -27,3 +27,19 @@ type a1601_volte_stack_socket, file_type;
 allow { a1601_volte_stack volte_ua volte_imcb } a1601_volte_stack_socket:sock_file write;
 allow { a1601_volte_stack volte_ua volte_imcb } a1601_volte_stack:unix_stream_socket connectto;
 unix_socket_connect(radio, rild_ims, rild)
+
+type a1601_mtkmal, domain, mtkimsmddomain;
+type a1601_mtkmal_exec, exec_type, file_type, vendor_file_type;
+init_daemon_domain(a1601_mtkmal)
+net_domain(a1601_mtkmal)
+get_prop(a1601_mtkmal, mtk_nvram_prop)
+set_prop(a1601_mtkmal, radio_prop)
+allow a1601_mtkmal ctl_a1601_ims_prop:property_service set;
+allow a1601_mtkmal self:capability setuid;
+allow a1601_mtkmal vendor_file:dir r_dir_perms;
+allow rild a1601_mtkmal:unix_stream_socket connectto;
+unix_socket_connect(a1601_mtkmal, rild_mal, rild)
+unix_socket_connect(a1601_mtkmal, rild_mal_at, rild)
+allow a1601_mtkmal mal_mfi_socket:sock_file write;
+unix_socket_connect(a1601_mtkmal, volte_imcb, volte_imcb)
+unix_socket_connect(radio, rild_imsm, a1601_mtkmal)
