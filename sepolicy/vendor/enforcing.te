@@ -6,3 +6,6 @@ allow init proc_hps:file { write open };
 allow init sysfs_ccci:file setattr;
 
 allow healthd sysfs:file r_file_perms;
+
+type a1601_adb_device, dev_type;
+allow adbd a1601_adb_device:chr_file rw_file_perms;
