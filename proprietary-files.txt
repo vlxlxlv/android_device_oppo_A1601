@@ -550,3 +550,11 @@ vendor/bin/msensord|5d844c6d1974a6428da6b2dfc84352b4bc5ecb49
 vendor/lib/hw/sensors.mt6755.so|9737dcdd1ecd5c0bebd642444a77c75703606f73
 vendor/lib64/hw/sensors.mt6755.so|4ce4a7d8e8b785545c905883efe01a8082f25266
 
+# Input
+usr/keylayout/mtk-kpd.kl:vendor/usr/keylayout/mtk-kpd.kl
+vendor/lib/libtouchfilter.so|8437ae12cfe49c2f6953140dd80aa1aa86f99ca4
+vendor/lib64/libtouchfilter.so|54655afaf79b7542f43d31842ef8fbde019b5478
+vendor/usr/keylayout/ACCDET.kl|8adff1e73dffd905fb8269a295c637bf0fa64a36
+vendor/usr/keylayout/mtk-tpd-kpd.kl|14690f68722f029d3180cb467e480cc7dc7c5232
+vendor/usr/keylayout/mtk-tpd.kl|e1f8f9b2591a3e43b98e409df90599030c905c1a
+
