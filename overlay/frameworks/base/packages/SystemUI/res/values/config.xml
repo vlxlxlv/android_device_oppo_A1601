@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MT6750 has no HEVC hardware encoder; use H.264/AVC -->
+    <bool name="config_useNewScreenRecEncoder">false</bool>
+</resources>
