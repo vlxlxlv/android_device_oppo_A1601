@@ -219,3 +219,4 @@ PRODUCT_PACKAGES += libshim_perf
 PRODUCT_PACKAGES += \
     mtkc \
     mtklog
+PRODUCT_PACKAGES += mtkui
