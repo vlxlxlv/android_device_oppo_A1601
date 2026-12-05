@@ -81,3 +81,10 @@ allow hal_bluetooth_default stpbt_device:chr_file rw_file_perms;
 allow hal_bluetooth_default nvdata_file:lnk_file read;
 allow hal_bluetooth_default nvdata_file:dir search;
 allow hal_bluetooth_default nvdata_file:file r_file_perms;
+
+allow mediacodec sensorservice_service:service_manager find;
+type a1601_proc_cmdq, fs_type, proc_type;
+allow mediacodec a1601_proc_cmdq:file rw_file_perms;
+allowxperm mediacodec a1601_proc_cmdq:file ioctl { 0x7805 0x7806 0x780b };
+allow mediacodec sysfs_boot_mode:file r_file_perms;
+allow mediacodec sysfs:file r_file_perms;
