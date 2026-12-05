@@ -225,3 +225,9 @@ PRODUCT_PACKAGES += \
     libmtk_ims_ifc \
     libmtk_ims_sockets
 PRODUCT_PACKAGES += libshim_ims_vt
+
+# Dalvik
+$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+
+# Overlays
+DEVICE_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay
