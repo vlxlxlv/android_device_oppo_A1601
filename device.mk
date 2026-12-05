@@ -220,3 +220,7 @@ PRODUCT_PACKAGES += \
     mtkc \
     mtklog
 PRODUCT_PACKAGES += mtkui
+PRODUCT_PACKAGES += \
+    libmtk_ims_bionic \
+    libmtk_ims_ifc \
+    libmtk_ims_sockets
