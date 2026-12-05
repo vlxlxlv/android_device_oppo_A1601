@@ -59,3 +59,19 @@ allow mtk_nvramd mtk-adc-cali_device:chr_file rw_file_perms;
 allow kernel nvdata_file:dir search;
 allow kernel nvdata_file:file r_file_perms;
 allow kernel nvdata_file:lnk_file read;
+
+set_prop(hal_audio_default, audiohal_prop)
+allow hal_audio_default sdcardfs:dir search;
+allow hal_audio_default storage_file:dir search;
+allow hal_audio_default storage_file:lnk_file read;
+allow hal_audio_default mnt_user_file:dir search;
+allow hal_audio_default mnt_user_file:lnk_file read;
+allow hal_audio_default media_rw_data_file:dir r_dir_perms;
+allow hal_audio_default sysfs:file r_file_perms;
+type a1601_ccci_audio_device, dev_type;
+allow hal_audio_default a1601_ccci_audio_device:chr_file rw_file_perms;
+allow hal_audio_default block_device:dir search;
+allow hal_audio_default nvram_device:blk_file rw_file_perms;
+allow hal_audio_default sysfs_boot_mode:file r_file_perms;
+allow hal_audio_default sysfs_ccci:dir search;
+allow hal_audio_default sysfs_ccci:file r_file_perms;
