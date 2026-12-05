@@ -42,3 +42,20 @@ allow hal_fingerprint_default sysfs_boot_mode:file r_file_perms;
 allow hal_fingerprint_default fingerprintd_data_file:dir rw_dir_perms;
 allow hal_fingerprint_default fingerprintd_data_file:file create_file_perms;
 allow init a1601_sysfs_fingerprint:file setattr;
+
+typeattribute nvdata_file core_data_file_type;
+get_prop(ccci_mdinit, mtk_nvram_prop)
+get_prop(mediaserver, mtk_nvram_prop)
+get_prop(mnld, mtk_nvram_prop)
+get_prop(hal_bluetooth_default, mtk_nvram_prop)
+get_prop(rild, mtk_nvram_prop)
+
+allow mtk_nvramd block_device:dir search;
+allow mtk_nvramd sysfs_boot_mode:file r_file_perms;
+allow mtk_nvramd nvram_device:blk_file rw_file_perms;
+allow mtk_nvramd { gsensor_device als_ps_device }:chr_file r_file_perms;
+allow mtk_nvramd mtk-adc-cali_device:chr_file rw_file_perms;
+
+allow kernel nvdata_file:dir search;
+allow kernel nvdata_file:file r_file_perms;
+allow kernel nvdata_file:lnk_file read;
