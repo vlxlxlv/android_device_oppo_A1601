@@ -216,3 +216,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += libshim_binder
 PRODUCT_PACKAGES += libshim_jpeg
 PRODUCT_PACKAGES += libshim_perf
+PRODUCT_PACKAGES += \
+    mtkc \
+    mtklog

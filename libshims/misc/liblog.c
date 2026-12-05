@@ -1,0 +1,18 @@
+#include <log/log.h>
+
+struct xlog_record {
+    const char *tag_str;
+    const char *fmt_str;
+    int prio;
+};
+
+void __attribute__((weak)) __xlog_buf_printf(__unused int bufid, const struct xlog_record *xlog_record, ...) {
+    if (!__android_log_is_loggable(xlog_record->prio, xlog_record->tag_str,
+            ANDROID_LOG_WARN)) {
+        return;
+    }
+    va_list args;
+    va_start(args, xlog_record);
+    __android_log_vprint(xlog_record->prio, xlog_record->tag_str, xlog_record->fmt_str, args);
+    va_end(args);
+}
