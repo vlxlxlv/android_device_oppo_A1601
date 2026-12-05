@@ -12,3 +12,8 @@ $(call inherit-product, vendor/oppo/A1601/A1601-vendor.mk)
 # Manifest
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/manifest.xml:system/vendor/manifest.xml
+
+# Storage
+PRODUCT_PACKAGES += \
+    e2fsck \
+    mke2fs
