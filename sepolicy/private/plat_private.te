@@ -9,3 +9,12 @@ allow bootanim sysfs:dir r_dir_perms;
 
 allow zygote device:file rw_file_perms;
 allow zygote sysfs:dir r_dir_perms;
+
+allow appdomain appdomain_tmpfs:file open;
+allow system_app appdomain_tmpfs:file r_file_perms;
+allow traceur_app appdomain_tmpfs:file r_file_perms;
+allow platform_app appdomain_tmpfs:file r_file_perms;
+allow shared_relro appdomain_tmpfs:file r_file_perms;
+allow network_stack appdomain_tmpfs:file r_file_perms;
+allow bluetooth appdomain_tmpfs:file r_file_perms;
+allow radio appdomain_tmpfs:file r_file_perms;
