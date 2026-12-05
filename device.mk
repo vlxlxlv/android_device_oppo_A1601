@@ -145,3 +145,8 @@ PRODUCT_COPY_FILES += \
 # IMS
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:system/etc/permissions/android.hardware.telephony.ims.xml
+PRODUCT_PACKAGES += \
+    ImsService
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/permissions/privapp-permissions-ims.xml:system/etc/permissions/privapp-permissions-ims.xml \
+    $(DEVICE_PATH)/hidl/ims/init.mt6755.ims.rc:root/init.mt6755.ims.rc

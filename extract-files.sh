@@ -114,6 +114,38 @@ function blob_fixup() {
         vendor/lib64/libgpu_aux.so)
             "${PATCHELF}" --page-size 4096 --add-needed "libshim_atomic.so" "${2}"
             ;;
+        vendor/bin/volte_stack)
+            "${PATCHELF}" --page-size 4096 --add-needed "libmtk_ims_bionic.so" "${2}"
+            ;;
+        vendor/bin/volte_ua)
+            "${PATCHELF}" --page-size 4096 --add-needed "libmtk_ims_bionic.so" "${2}"
+            ;;
+        vendor/lib/libmal_datamngr.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libmtk_ims_ifc.so" "${2}"
+            ;;
+        vendor/lib64/libmal_datamngr.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libmtk_ims_ifc.so" "${2}"
+            ;;
+        vendor/lib/libvtmal.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_ims_vt.so" "${2}"
+            "${PATCHELF}" --remove-needed "libskia.so" "${2}"
+            ;;
+        vendor/lib/libsink.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_ims_vt.so" "${2}"
+            ;;
+        vendor/lib/libsource.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libutilscallstack.so" "${2}"
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_ims_vt.so" "${2}"
+            ;;
+        vendor/lib/libcomutils.so)
+            "${PATCHELF}" --page-size 4096 --add-needed "libshim_ims_vt.so" "${2}"
+            ;;
+        vendor/bin/mtkmal)
+            "${PATCHELF}" --page-size 4096 --add-needed "libmtk_ims_sockets.so" "${2}"
+            ;;
+        vendor/bin/volte_imcb)
+            "${PATCHELF}" --page-size 4096 --add-needed "libmtk_ims_sockets.so" "${2}"
+            ;;
         vendor/lib/libJpgEncPipe.so)
             "${PATCHELF}" "--page-size" "4096" "--add-needed" "mtkui.so" "--add-needed" "libshim_jpeg.so" "${2}"
             ;;
@@ -162,6 +194,12 @@ function blob_fixup() {
         vendor/lib64/libcam.camadapter.so)
             "${PATCHELF}" --remove-needed "libskia.so" "${2}"
             "${PATCHELF}" --page-size 4096 --replace-needed "libperfservicenative.so" "libshim_perf.so" "${2}"
+            ;;
+        vendor/lib/libimsma_rtp.so)
+            "${PATCHELF}" --remove-needed "libskia.so" "${2}"
+            ;;
+        vendor/lib/libimsma_socketwrapper.so)
+            "${PATCHELF}" --remove-needed "libskia.so" "${2}"
             ;;
         vendor/bin/mtk_agpsd)
             rename_symbols "${2}" "SSLv3_client_method TLS_client_method" "SSLv3_server_method TLS_server_method"
