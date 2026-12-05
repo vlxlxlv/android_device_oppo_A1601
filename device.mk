@@ -209,3 +209,7 @@ PRODUCT_COPY_FILES += \
 # Physical keypad
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/keylayout/mtk-kpd.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/mtk-kpd.kl
+
+# Shims
+PRODUCT_PACKAGES += \
+    libshim_atomic
