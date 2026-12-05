@@ -224,3 +224,4 @@ PRODUCT_PACKAGES += \
     libmtk_ims_bionic \
     libmtk_ims_ifc \
     libmtk_ims_sockets
+PRODUCT_PACKAGES += libshim_ims_vt
