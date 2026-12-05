@@ -57,3 +57,22 @@ type a1601_vt_cleanup_socket, file_type, data_file_type, core_data_file_type;
 type_transition a1601_vtservice system_data_file:sock_file a1601_vt_cleanup_socket "vtservice.cleanup.server";
 allow a1601_vtservice system_data_file:dir { write add_name remove_name };
 allow a1601_vtservice a1601_vt_cleanup_socket:sock_file create_file_perms;
+
+type a1601_wifi2agps, domain;
+type a1601_wifi2agps_exec, exec_type, file_type, vendor_file_type;
+init_daemon_domain(a1601_wifi2agps)
+net_domain(a1601_wifi2agps)
+binder_use(a1601_wifi2agps)
+allow a1601_wifi2agps self:netlink_socket create_socket_perms_no_ioctl;
+allow a1601_wifi2agps a1601_agpsd_data_file:dir search;
+allow a1601_wifi2agps a1601_agpsd_data_file:sock_file write;
+allow a1601_wifi2agps mtk_agpsd:unix_stream_socket connectto;
+allow a1601_wifi2agps mtk_agpsd:unix_dgram_socket sendto;
+
+type a1601_agpsd_data_file, file_type, data_file_type, core_data_file_type;
+allow mtk_agpsd a1601_agpsd_data_file:dir create_dir_perms;
+allow mtk_agpsd a1601_agpsd_data_file:file create_file_perms;
+allow mtk_agpsd a1601_agpsd_data_file:sock_file create_file_perms;
+allow mnld a1601_agpsd_data_file:dir search;
+allow mnld a1601_agpsd_data_file:sock_file write;
+allow vendor_init a1601_agpsd_data_file:dir { getattr setattr search };
