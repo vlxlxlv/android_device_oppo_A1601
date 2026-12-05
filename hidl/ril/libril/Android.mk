@@ -39,7 +39,7 @@ ril_shared_libs := \
     android.hardware.radio.deprecated@1.0
 
 ril_inc := external/nanopb-c \
-           $(DEVICE_PATH)/mtk/ril/include
+           $(DEVICE_PATH)/hidl/ril/include
 
 ril_cflags := -Wno-unused-parameter
 
@@ -75,7 +75,7 @@ LOCAL_STATIC_LIBRARIES := \
 LOCAL_CFLAGS := $(ril_cflags)
 LOCAL_C_INCLUDES += $(ril_inc) hardware/ril/include
 
-LOCAL_EXPORT_C_INCLUDE_DIRS := $(DEVICE_PATH)/mtk/ril/include
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(DEVICE_PATH)/hidl/ril/include
 
 LOCAL_MODULE:= libril
 

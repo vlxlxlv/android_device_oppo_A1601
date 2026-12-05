@@ -53,7 +53,7 @@ ifeq ($(SIM_COUNT), 2)
     LOCAL_CFLAGS += -DANDROID_SIM_COUNT_2
 endif
 
-LOCAL_C_INCLUDES += $(DEVICE_PATH)/mtk/ril/include hardware/ril/include
+LOCAL_C_INCLUDES += $(DEVICE_PATH)/hidl/ril/include hardware/ril/include
 
 # Temporary hack for broken vendor RILs
 LOCAL_WHOLE_STATIC_LIBRARIES := \
