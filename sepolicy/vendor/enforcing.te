@@ -103,3 +103,11 @@ allow mediaserver nvdata_file:file r_file_perms;
 allow mediaserver nvdata_file:lnk_file read;
 allow mediaserver sysfs:file r_file_perms;
 allow mediaserver storage_file:dir search;
+
+type a1601_ccci_cfg_file, file_type, data_file_type, core_data_file_type;
+allow { ccci_mdinit ccci_fsd } a1601_ccci_cfg_file:dir create_dir_perms;
+allow { ccci_mdinit ccci_fsd } a1601_ccci_cfg_file:file create_file_perms;
+allow ccci_mdinit mdlog_data_file:dir search;
+
+allow rild rild_socket:sock_file write;
+allow rild rild2_socket:sock_file write;
