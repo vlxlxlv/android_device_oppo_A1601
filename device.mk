@@ -214,3 +214,4 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libshim_atomic
 PRODUCT_PACKAGES += libshim_binder
+PRODUCT_PACKAGES += libshim_jpeg
