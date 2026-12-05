@@ -17,3 +17,7 @@ sys.usb.ffs.aio_compat=1
 ro.hardware.audio.r_submix=default
 ro.hardware.audio.usb=default
 audio.perfservice.bypass=1
+
+# Bluetooth
+ro.bluetooth.max_feature_page=1
+ro.vendor.bluetooth.nvram_path=/data/nvram/APCFG/APRDEB/BT_Addr
