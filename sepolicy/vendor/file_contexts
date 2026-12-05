@@ -1,0 +1,62 @@
+# Boot & Graphics
+/dev/mali[0-9]*                    u:object_r:gpu_device:s0
+/dev/ged                           u:object_r:gpu_device:s0
+/dev/mtk_disp_mgr                  u:object_r:graphics_device:s0
+/dev/mtk_disp                      u:object_r:graphics_device:s0
+/dev/mtk_cmdq                      u:object_r:graphics_device:s0
+/dev/m4u                           u:object_r:graphics_device:s0
+/persistent                         u:object_r:mnt_vendor_file:s0
+/protect_f                          u:object_r:mnt_vendor_file:s0
+/protect_s                          u:object_r:mnt_vendor_file:s0
+
+# Audio & NVRAM
+/(system/vendor|vendor)/bin/nvram_daemon    u:object_r:mtk_nvramd_exec:s0
+/nvdata(/.*)?    u:object_r:nvdata_file:s0
+/data/nvram(/.*)?    u:object_r:nvdata_file:s0
+/(system/vendor|vendor)/bin/fuelgauged    u:object_r:mtk_fuelgauge_exec:s0
+
+# A1601 stores vendor binaries under /system/vendor on its non-Treble image.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power@1\.0-service\.A1601    u:object_r:hal_power_default_exec:s0
+
+# Legacy f_adb interface selected by TARGET_USES_LEGACY_ADB_INTERFACE.
+/dev/android_adb    u:object_r:a1601_adb_device:s0
+
+# Match the A1601-specific fingerprint adapter and retained modem paths.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.A1601    u:object_r:hal_fingerprint_default_exec:s0
+/dev/ccci_aud    u:object_r:a1601_ccci_audio_device:s0
+/dev/ccci_ims[ac]    u:object_r:a1601_ccci_ims_device:s0
+/dev/i2c0_tfa9890    u:object_r:audio_device:s0
+/data/ccci_cfg(/.*)?    u:object_r:a1601_ccci_cfg_file:s0
+/sys/kernel/ccci(/.*)?    u:object_r:sysfs_ccci:s0
+/dev/mobicore(-user)?    u:object_r:tee_device:s0
+/data/templates(/.*)?    u:object_r:a1601_fingerprint_data_file:s0
+/data/calibration(/.*)?    u:object_r:a1601_fingerprint_data_file:s0
+/sys/devices/platform/fpc_irq\.0(/.*)?    u:object_r:a1601_sysfs_fingerprint:s0
+
+# Restore the standard node labels explicitly on the retained 3.10 kernel.
+/sys/devices/system/cpu(/.*)?    u:object_r:sysfs_devices_system_cpu:s0
+/sys/bus/platform/drivers/dev_info/dev_info    u:object_r:sysfs_devinfo:s0
+/sys/devices/virtual/thermal    u:object_r:a1601_sysfs_thermal:s0
+/sys/devices/virtual/thermal/thermal_zone[0-9]+    u:object_r:a1601_sysfs_thermal:s0
+/sys/devices/virtual/thermal/thermal_zone[0-9]+/(type|temp|trip_point_[0-9]+_(type|temp))    u:object_r:a1601_sysfs_thermal:s0
+/sys/power/(state|wakeup_count)    u:object_r:sysfs_power:s0
+/sys/power/wake_(un)?lock    u:object_r:sysfs_wake_lock:s0
+/sys/kernel/debug/tracing/trace_marker    u:object_r:debugfs_trace_marker:s0
+/sys/kernel/debug/wakeup_sources    u:object_r:debugfs_wakeup_sources:s0
+/sys/kernel/debug/ion/clients(/.*)?    u:object_r:debugfs_ion:s0
+/sys/devices/virtual/BOOT/BOOT/boot/boot_mode    u:object_r:sysfs_boot_mode:s0
+/proc/driver/wmt_aee    u:object_r:proc_wmtdbg:s0
+/proc/qcom_flash    u:object_r:a1601_proc_flash:s0
+
+/(vendor|system/vendor)/bin/wifi2agps    u:object_r:a1601_wifi2agps_exec:s0
+/(vendor|system/vendor)/bin/pq    u:object_r:a1601_pq_exec:s0
+/(vendor|system/vendor)/bin/volte_stack    u:object_r:a1601_volte_stack_exec:s0
+/(vendor|system/vendor)/bin/mtkmal    u:object_r:a1601_mtkmal_exec:s0
+/(vendor|system/vendor)/bin/vtservice    u:object_r:a1601_vtservice_exec:s0
+/dev/socket/volte_stack    u:object_r:a1601_volte_stack_socket:s0
+/dev/socket/volte_imsm    u:object_r:rild_imsm_socket:s0
+/dev/socket/volte_imsa[12]    u:object_r:volte_imcb_socket:s0
+/dev/socket/volte_ut    u:object_r:volte_imcb_socket:s0
+/dev/socket/volte_vt\.socket    u:object_r:volte_vt_socket:s0
+/data/agps_supl(/.*)?    u:object_r:a1601_agpsd_data_file:s0
+/data/vtservice\.cleanup\.server    u:object_r:a1601_vt_cleanup_socket:s0

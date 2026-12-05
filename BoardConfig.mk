@@ -137,3 +137,8 @@ TARGET_USES_CUSTOM_SENSORS_SERVICE_RC := true
 # Properties
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := false
+
+# SELinux
+include device/mediatek/sepolicy/sepolicy.mk
+BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+BOARD_PLAT_PRIVATE_SEPOLICY_DIR += $(DEVICE_PATH)/sepolicy/private

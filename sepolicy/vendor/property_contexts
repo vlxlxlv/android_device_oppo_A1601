@@ -1,0 +1,16 @@
+service.nvram_init    u:object_r:mtk_nvram_prop:s0
+
+# Legacy connectivity binaries use these property names without vendor prefixes.
+service.wcn.           u:object_r:wmt_prop:s0
+persist.mtk.wcn.       u:object_r:wmt_prop:s0
+wlan.mtk.wifi.5g       u:object_r:wmt_prop:s0
+mtk.md                 u:object_r:mtk_md_prop:s0
+af.rf_info             u:object_r:audiohal_prop:s0
+
+# MAL waits for these workers to stop before it restarts the IMS stack.
+ctl.start$volte_imcb   u:object_r:ctl_a1601_ims_prop:s0 exact string
+ctl.stop$volte_imcb    u:object_r:ctl_a1601_ims_prop:s0 exact string
+ctl.start$volte_ua     u:object_r:ctl_a1601_ims_prop:s0 exact string
+ctl.stop$volte_ua      u:object_r:ctl_a1601_ims_prop:s0 exact string
+ctl.start$volte_stack  u:object_r:ctl_a1601_ims_prop:s0 exact string
+ctl.stop$volte_stack   u:object_r:ctl_a1601_ims_prop:s0 exact string

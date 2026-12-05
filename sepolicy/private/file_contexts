@@ -1,0 +1,2 @@
+/system/bin/mcDriverDaemon    u:object_r:a1601_mobicore_exec:s0
+/data/app/mcRegistry(/.*)?    u:object_r:a1601_mobicore_data_file:s0

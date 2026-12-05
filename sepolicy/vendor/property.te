@@ -1,0 +1,2 @@
+# Exact start/stop controls for the three workers managed by legacy MAL.
+type ctl_a1601_ims_prop, property_type;

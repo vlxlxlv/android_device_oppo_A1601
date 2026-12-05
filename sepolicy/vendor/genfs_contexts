@@ -1,0 +1,5 @@
+genfscon proc /qcom_flash u:object_r:a1601_proc_flash:s0
+genfscon proc /driver/wmt_aee u:object_r:proc_wmtdbg:s0
+genfscon proc /mtk_mira u:object_r:a1601_proc_mira:s0
+genfscon proc /mtk_cmdq u:object_r:a1601_proc_cmdq:s0
+genfscon proc /touchpanel/double_tap_enable u:object_r:a1601_proc_dt2w:s0
