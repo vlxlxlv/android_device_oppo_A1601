@@ -43,3 +43,17 @@ unix_socket_connect(a1601_mtkmal, rild_mal_at, rild)
 allow a1601_mtkmal mal_mfi_socket:sock_file write;
 unix_socket_connect(a1601_mtkmal, volte_imcb, volte_imcb)
 unix_socket_connect(radio, rild_imsm, a1601_mtkmal)
+
+type a1601_vtservice, domain, mtkimsapdomain;
+type a1601_vtservice_exec, exec_type, file_type, vendor_file_type;
+init_daemon_domain(a1601_vtservice)
+net_domain(a1601_vtservice)
+binder_use(a1601_vtservice)
+allow a1601_vtservice sensorservice_service:service_manager find;
+binder_call(a1601_vtservice, system_server)
+binder_service(a1601_vtservice)
+allow a1601_vtservice vtservice_service:service_manager add;
+type a1601_vt_cleanup_socket, file_type, data_file_type, core_data_file_type;
+type_transition a1601_vtservice system_data_file:sock_file a1601_vt_cleanup_socket "vtservice.cleanup.server";
+allow a1601_vtservice system_data_file:dir { write add_name remove_name };
+allow a1601_vtservice a1601_vt_cleanup_socket:sock_file create_file_perms;
