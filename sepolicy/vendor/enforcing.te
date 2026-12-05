@@ -27,3 +27,18 @@ allow hal_sensors_default system_server:binder call;
 allow hal_sensors_default hwmsensor_device:chr_file rw_file_perms;
 allow hal_sensors_default permission_service:service_manager find;
 allow hal_sensors_default appops_service:service_manager find;
+
+type a1601_fingerprint_data_file, file_type, data_file_type, core_data_file_type;
+allow hal_fingerprint_default a1601_fingerprint_data_file:dir create_dir_perms;
+allow hal_fingerprint_default a1601_fingerprint_data_file:file create_file_perms;
+
+type a1601_sysfs_fingerprint, fs_type, sysfs_type;
+allow hal_fingerprint_default a1601_sysfs_fingerprint:dir search;
+allow hal_fingerprint_default a1601_sysfs_fingerprint:file rw_file_perms;
+allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
+binder_use(hal_fingerprint_default)
+allow hal_fingerprint_default mtk_kpd_device:chr_file rw_file_perms;
+allow hal_fingerprint_default sysfs_boot_mode:file r_file_perms;
+allow hal_fingerprint_default fingerprintd_data_file:dir rw_dir_perms;
+allow hal_fingerprint_default fingerprintd_data_file:file create_file_perms;
+allow init a1601_sysfs_fingerprint:file setattr;
