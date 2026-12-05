@@ -1,0 +1,31 @@
+diff --git a/sensors/1.0/default/Sensors.cpp b/sensors/1.0/default/Sensors.cpp
+--- a/sensors/1.0/default/Sensors.cpp
++++ b/sensors/1.0/default/Sensors.cpp
+@@ -21,6 +21,7 @@
+ 
+ #include <android-base/logging.h>
+ 
++#include <cerrno>
+ #include <sys/stat.h>
+ 
+ namespace android {
+@@ -200,13 +201,16 @@ Return<void> Sensors::poll(int32_t maxCount, poll_cb _hidl_cb) {
+         } else {
+             int bufferSize = maxCount <= kPollMaxBufferSize ? maxCount : kPollMaxBufferSize;
+             data.reset(new sensors_event_t[bufferSize]);
+-            err = mSensorDevice->poll(
+-                    reinterpret_cast<sensors_poll_device_t *>(mSensorDevice),
+-                    data.get(), bufferSize);
++            do {
++                err = mSensorDevice->poll(
++                        reinterpret_cast<sensors_poll_device_t *>(mSensorDevice),
++                        data.get(), bufferSize);
++            } while (err == -EINTR);
+         }
+     }
+ 
+     if (err < 0) {
++        LOG(ERROR) << "Sensor HAL poll failed with native error " << err;
+         _hidl_cb(ResultFromStatus(err), out, dynamicSensorsAdded);
+         return Void();
+     }
