@@ -213,3 +213,4 @@ PRODUCT_COPY_FILES += \
 # Shims
 PRODUCT_PACKAGES += \
     libshim_atomic
+PRODUCT_PACKAGES += libshim_binder
