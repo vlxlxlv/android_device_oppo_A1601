@@ -20,6 +20,10 @@ allow hal_graphics_allocator_default ashmemd:binder call;
 allow hal_graphics_allocator_default servicemanager:binder call;
 
 allow hal_memtrack_default debugfs:dir r_dir_perms;
+allow hal_memtrack_default debugfs:file r_file_perms;
+
+# Allow wmt_launcher to search and read /vendor/etc/firmware/ (WiFi/BT/GPS)
+r_dir_file(mtk_wmt_launcher, vendor_configs_file)
 
 allow hal_sensors_default sysfs:file rw_file_perms;
 allow hal_sensors_default servicemanager:binder call;
