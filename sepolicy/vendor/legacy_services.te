@@ -12,6 +12,7 @@ type a1601_proc_mira, fs_type, proc_type;
 allow a1601_pq a1601_proc_mira:file r_file_perms;
 allowxperm a1601_pq a1601_proc_mira:file ioctl { 0x7817 0x7818 0x783c 0x7840 0x7841 0x7843 0x7845 0x7849 };
 allow surfaceflinger a1601_pq_service:service_manager find;
+binder_call(surfaceflinger, a1601_pq)
 allow mediaserver a1601_pq_service:service_manager find;
 binder_call(mediaserver, a1601_pq)
 allow mediacodec a1601_pq_service:service_manager find;
