@@ -75,7 +75,7 @@ service wmt_loader /vendor/bin/wmt_loader
     disabled
     oneshot
 
-service wmt_launcher /vendor/bin/wmt_launcher -p /vendor/etc/firmware/
+service wmt_launcher /vendor/bin/wmt_launcher -p /vendor/etc/firmware
     class core
     user system
     group system

@@ -23,6 +23,8 @@ allow hal_memtrack_default debugfs:dir r_dir_perms;
 dontaudit hal_memtrack_default debugfs:file r_file_perms;
 
 # Allow wmt_launcher to search and read /vendor/etc/firmware/ (WiFi/BT/GPS)
+allow mtk_wmt_launcher vendor_file:lnk_file read;
+allow mtk_wmt_launcher vendor_file:dir search;
 r_dir_file(mtk_wmt_launcher, vendor_configs_file)
 
 allow hal_sensors_default sysfs:file rw_file_perms;
