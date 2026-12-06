@@ -92,21 +92,21 @@ allow hal_bluetooth_default nvdata_file:file r_file_perms;
 allow mediacodec sensorservice_service:service_manager find;
 type a1601_proc_cmdq, fs_type, proc_type;
 allow mediacodec a1601_proc_cmdq:file rw_file_perms;
-allowxperm mediacodec a1601_proc_cmdq:file ioctl { 0x7805 0x7806 0x780b };
+allowxperm mediacodec a1601_proc_cmdq:file ioctl { 0x7801-0x7810 };
 allow mediacodec proc_m4u:file { read open ioctl };
 allowxperm mediacodec proc_m4u:file ioctl { 0x670b 0x6717 };
 allow mediacodec sysfs_boot_mode:file r_file_perms;
 allow mediacodec sysfs:file r_file_perms;
 
 allow surfaceflinger a1601_proc_cmdq:file rw_file_perms;
-allowxperm surfaceflinger a1601_proc_cmdq:file ioctl { 0x7805 0x7806 0x780b };
+allowxperm surfaceflinger a1601_proc_cmdq:file ioctl { 0x7801-0x7810 };
 allow surfaceflinger proc_m4u:file { read open ioctl };
 allowxperm surfaceflinger proc_m4u:file ioctl { 0x670b 0x6717 };
 allow surfaceflinger a1601_proc_mira:file r_file_perms;
 allow surfaceflinger sysfs_boot_mode:file r_file_perms;
 
 allow mediaserver a1601_proc_cmdq:file rw_file_perms;
-allowxperm mediaserver a1601_proc_cmdq:file ioctl { 0x7805 0x7806 0x780b };
+allowxperm mediaserver a1601_proc_cmdq:file ioctl { 0x7801-0x7810 };
 allow mediaserver proc_m4u:file { read open ioctl };
 allowxperm mediaserver proc_m4u:file ioctl { 0x670b 0x6717 };
 allow mediaserver proc_mtk_jpeg:file r_file_perms;
