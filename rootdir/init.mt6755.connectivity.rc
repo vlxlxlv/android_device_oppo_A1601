@@ -75,7 +75,7 @@ service wmt_loader /vendor/bin/wmt_loader
     disabled
     oneshot
 
-service wmt_launcher /vendor/bin/wmt_launcher -p /vendor/firmware/
+service wmt_launcher /vendor/bin/wmt_launcher -p /vendor/etc/firmware/
     class core
     user system
     group system
@@ -92,7 +92,6 @@ service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
     oneshot
 
 service memsicd3416x /vendor/bin/memsicd3416x
-    disabled
     class main
     user system
     group system input
