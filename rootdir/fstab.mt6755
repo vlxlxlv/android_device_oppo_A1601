@@ -25,8 +25,8 @@
 /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/tee1                        /tee1        emmc  defaults                                                           defaults
 /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/tee2                        /tee2        emmc  defaults                                                           defaults
 
-# Compressed RAM swap; configured once by swapon_all after /system is available.
-/dev/block/zram0                                                                  none         swap  defaults                                                           zramsize=536870912,max_comp_streams=8,swapprio=32758
+# Compressed RAM swap (1GB LZ4); configured once by swapon_all after /system is available.
+/dev/block/zram0                                                                  none         swap  defaults                                                           zramsize=1073741824,max_comp_streams=8,swapprio=32758
 
 # Removable storage
 /devices/mtk-msdc.0/11240000.msdc1*                                               auto         vfat  defaults                                                           voldmanaged=sdcard1:auto,encryptable=userdata
