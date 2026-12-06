@@ -445,6 +445,29 @@ static int openDevice(const hw_module_t* module, const char* name, hw_device_t**
             self->vsyncFd = open("/dev/mtk_disp_mgr", O_RDWR | O_CLOEXEC);
     }
     if (self->fb->fps > 1 && self->fb->fps < 240) self->period = 1000000000LL / self->fb->fps;
+    if (self->vsyncFd >= 0) {
+        int64_t ts[3] = {0, 0, 0};
+        bool measured = true;
+        for (int i = 0; i < 3; ++i) {
+            disp_session_vsync_config event{};
+            event.session_id = self->session.session_id;
+            if (ioctl(self->vsyncFd, DISP_IOCTL_WAIT_FOR_VSYNC, &event) < 0 || !event.vsync_ts) {
+                measured = false;
+                break;
+            }
+            ts[i] = static_cast<int64_t>(event.vsync_ts);
+        }
+        if (measured) {
+            const int64_t d1 = ts[1] - ts[0];
+            const int64_t d2 = ts[2] - ts[1];
+            if (d1 >= 8000000LL && d1 <= 25000000LL && d2 >= 8000000LL && d2 <= 25000000LL) {
+                self->period = (d1 + d2) / 2;
+                ALOGI("measured display vsync period %lld ns (%.2f Hz)",
+                        static_cast<long long>(self->period),
+                        1000000000.0 / static_cast<double>(self->period));
+            }
+        }
+    }
     hwc.common.tag = HARDWARE_DEVICE_TAG;
     hwc.common.version = HWC_DEVICE_API_VERSION_1_1;
     hwc.common.module = const_cast<hw_module_t*>(module);
