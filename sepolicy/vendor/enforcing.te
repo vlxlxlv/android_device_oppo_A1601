@@ -13,7 +13,10 @@ allow adbd a1601_adb_device:chr_file rw_file_perms;
 
 type a1601_proc_dt2w, fs_type, proc_type;
 allow hal_power_default a1601_proc_dt2w:file rw_file_perms;
+allow hal_power_default proc_ppm:dir search;
+allow hal_power_default proc_ppm:file rw_file_perms;
 allow init a1601_proc_dt2w:file setattr;
+allow init proc_ppm:file setattr;
 
 allow hal_light_default sysfs:file rw_file_perms;
 

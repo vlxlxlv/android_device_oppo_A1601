@@ -91,6 +91,11 @@ on post-fs-data
     # Set up DT2W before system_server sends the initial Power HAL feature.
     chown system system /proc/touchpanel/double_tap_enable
     chmod 0660 /proc/touchpanel/double_tap_enable
+    # Allow Power HAL (system) to manage PPM touch/launch boost and sleep core limits.
+    chown system system /proc/ppm/policy/userlimit_min_cpu_core
+    chmod 0660 /proc/ppm/policy/userlimit_min_cpu_core
+    chown system system /proc/ppm/policy/userlimit_min_cpu_freq
+    chmod 0660 /proc/ppm/policy/userlimit_min_cpu_freq
     restorecon /sys/devices/virtual/BOOT/BOOT/boot/boot_mode /proc/driver/wmt_aee /proc/qcom_flash
     # Complete stock calibration setup before the binderized audio HAL starts.
     symlink /nvdata /data/nvram
