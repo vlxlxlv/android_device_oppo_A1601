@@ -175,21 +175,23 @@ on property:service.nvram_init=Ready
 
 on property:sys.boot_completed=1
     # Performance, responsiveness, and efficient thermal/HPS tuning
+    # Disable PPM_POLICY_HICA so all 4 LITTLE + 4 BIG cores stay available
+    write /proc/ppm/policy_status "9 0"
     write /proc/sys/vm/swappiness 100
     write /proc/sys/vm/page-cluster 0
     write /proc/sys/vm/vfs_cache_pressure 100
     write /sys/block/mmcblk0/queue/read_ahead_kb 512
     write /sys/block/mmcblk0/queue/iostats 0
-    write /proc/hps/up_threshold 75
-    write /proc/hps/down_threshold 55
+    write /proc/hps/up_threshold 65
+    write /proc/hps/down_threshold 45
     write /proc/hps/up_times 1
     write /proc/hps/down_times 3
     write /proc/hps/rush_boost_enabled 1
     write /proc/hps/input_boost_enabled 1
-    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 75
+    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 70
     write /sys/devices/system/cpu/cpufreq/interactive/timer_rate 20000
     write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 40000
-    write /sys/devices/system/cpu/cpufreq/interactive/target_loads 75
+    write /sys/devices/system/cpu/cpufreq/interactive/target_loads 70
 
 service charger /charger
     class charger
