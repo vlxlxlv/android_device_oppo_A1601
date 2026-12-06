@@ -1,4 +1,10 @@
 #!/bin/bash
+#
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 set -euo pipefail
 cd "$(dirname "$0")/../../../../.."
 ims_source=device/oppo/A1601/hidl/ims/service
