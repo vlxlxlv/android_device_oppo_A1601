@@ -4,6 +4,7 @@ type proc_last_kmsg, fs_type, proc_type;
 
 allow init proc_hps:file { write open };
 allow init sysfs_ccci:file setattr;
+dontaudit kernel priv_app:process setsched;
 
 allow healthd sysfs:file r_file_perms;
 
