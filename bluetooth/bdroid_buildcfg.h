@@ -1,6 +1,6 @@
 #ifndef _BDROID_BUILDCFG_H
 #define _BDROID_BUILDCFG_H
 
-#define BTM_DEF_LOCAL_NAME   "OPPO A37"
+#define BTM_DEF_LOCAL_NAME   "OPPO F1s"
 
 #endif
