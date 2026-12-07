@@ -83,7 +83,9 @@ on post-fs
     # Let PPM enforce thermal core-count limits after the cpusets are seeded.
     write /proc/hps/enabled 1
     write /proc/ppm/enabled 1
-    # Keep at least 2 BIG cores available via PPM userlimit so HICA never locks to LL_ONLY.
+    # Keep 4 LITTLE and at least 2 BIG cores available via PPM userlimit
+    # so HICA never drops into LL_ONLY (4 0) or L_ONLY (0 4) hotplug thrashing.
+    write /proc/ppm/policy/userlimit_min_cpu_core "0 4"
     write /proc/ppm/policy/userlimit_min_cpu_core "1 2"
     write /proc/gpufreq/gpufreq_input_boost 1
 

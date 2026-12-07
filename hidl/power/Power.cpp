@@ -50,6 +50,7 @@ Power::~Power() {
 void Power::applyBaselineLocked() {
     writeNode(kPpmMinFreqNode, "0 -1");
     writeNode(kPpmMinFreqNode, "1 -1");
+    writeNode(kPpmMinCoreNode, interactive_ ? "0 4" : "0 -1");
     writeNode(kPpmMinCoreNode, interactive_ ? "1 2" : "1 -1");
     boostActive_ = false;
     launchActive_ = false;
