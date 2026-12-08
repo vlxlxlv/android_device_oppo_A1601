@@ -140,3 +140,10 @@ allow volte_imcb a1601_ccci_ims_device:chr_file { getattr open read write };
 allow hal_sensors_default sysfs_sensor:dir r_dir_perms;
 allow hal_sensors_default sysfs_sensor:file rw_file_perms;
 allow hal_sensors_default { m_acc_misc_device m_als_misc_device m_mag_misc_device m_ps_misc_device }:chr_file rw_file_perms;
+
+# Audio headset switch sysfs & GPS mnld -> hal_gnss_default socket
+allow hal_audio_default sysfs_switch:dir search;
+allow mnld hal_gnss_default:unix_dgram_socket sendto;
+
+# wifi2agps netlink_generic_socket (silences 5s periodic audit spam)
+allow a1601_wifi2agps self:netlink_generic_socket create_socket_perms_no_ioctl;
