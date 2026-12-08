@@ -164,6 +164,8 @@ on post-fs-data
     restorecon_recursive /sys/devices/platform/fpc_irq.0
 
 on boot
+    chown mediacodec media /sys/bus/platform/drivers/mem_bw_ctrl/concurrency_scenario
+    chmod 0664 /sys/bus/platform/drivers/mem_bw_ctrl/concurrency_scenario
     restorecon_recursive /sys/kernel/debug/ion/clients
     # Use the kernel's LZ4 backend for compressed RAM swap.
     write /sys/block/zram0/comp_algorithm lz4
