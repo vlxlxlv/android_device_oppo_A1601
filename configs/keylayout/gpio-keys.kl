@@ -1,0 +1,5 @@
+# Physical/capacitive Home button on OPPO F1s
+key 102   HOME              VIRTUAL
+key 172   HOME              VIRTUAL
+key 114   VOLUME_DOWN
+key 115   VOLUME_UP
