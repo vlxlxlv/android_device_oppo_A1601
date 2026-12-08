@@ -151,3 +151,19 @@ allow a1601_wifi2agps self:netlink_generic_socket create_socket_perms_no_ioctl;
 # mediacodec BWC EMI concurrency_scenario (/sys/bus/platform/drivers/mem_bw_ctrl/concurrency_scenario)
 allow mediacodec sysfs_concurrency_scenario:file rw_file_perms;
 allow init sysfs_concurrency_scenario:file setattr;
+
+# Legacy /proc/mtk_cmdq access for system_app (e.g. screenshot/video MDP)
+allow system_app a1601_proc_cmdq:file rw_file_perms;
+allowxperm system_app a1601_proc_cmdq:file ioctl { 0x7801-0x7810 };
+
+# Allow apps (TextureView / libGLES_mali -> libgpu_aux -> libdpframework DpBlitStream)
+# to access PQ service, /proc/mtk_cmdq, M4U, and boot_mode so video playback does not hang RenderThread
+allow { untrusted_app untrusted_app_25 untrusted_app_27 priv_app platform_app system_app } a1601_pq_service:service_manager find;
+binder_call({ untrusted_app untrusted_app_25 untrusted_app_27 priv_app platform_app system_app }, a1601_pq)
+allow { untrusted_app untrusted_app_25 untrusted_app_27 priv_app platform_app } a1601_proc_cmdq:file rw_file_perms;
+allowxperm { untrusted_app untrusted_app_25 untrusted_app_27 priv_app platform_app } a1601_proc_cmdq:file ioctl { 0x7801-0x7810 };
+allow { untrusted_app untrusted_app_25 untrusted_app_27 priv_app platform_app system_app } M4U_device_device:chr_file rw_file_perms;
+allow { untrusted_app untrusted_app_25 untrusted_app_27 priv_app platform_app system_app } sysfs_boot_mode:file r_file_perms;
+
+# M4U access for display/media/camera daemons
+allow { surfaceflinger hal_graphics_composer_default mediacodec mediaserver cameraserver hal_camera_default } M4U_device_device:chr_file rw_file_perms;
