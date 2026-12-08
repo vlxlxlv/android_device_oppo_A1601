@@ -1,0 +1,30 @@
+diff --git a/audio/core/all-versions/default/Android.bp b/audio/core/all-versions/default/Android.bp
+index a1af3c4db5..5a699fc7e2 100644
+--- a/audio/core/all-versions/default/Android.bp
++++ b/audio/core/all-versions/default/Android.bp
+@@ -54,6 +54,7 @@ cc_library_shared {
+     ],
+ 
+     cflags: [
++        "-DLEGACY_AUDIO_HAL",
+         "-DMAJOR_VERSION=2",
+         "-DMINOR_VERSION=0",
+         "-include common/all-versions/VersionMacro.h",
+diff --git a/audio/core/all-versions/default/StreamIn.cpp b/audio/core/all-versions/default/StreamIn.cpp
+index caf8bae8c6..1118d9b2a0 100644
+--- a/audio/core/all-versions/default/StreamIn.cpp
++++ b/audio/core/all-versions/default/StreamIn.cpp
+@@ -425,6 +425,13 @@ Result StreamIn::getCapturePositionImpl(audio_stream_in_t* stream, uint64_t* fra
+     // spam the log in this case.
+     static const std::vector<int> ignoredErrors{ENOSYS};
+     Result retval(Result::NOT_SUPPORTED);
++#if MAJOR_VERSION == 2
++    /* Legacy HAL 2.0 (L/M) audio_stream_in_t does not allocate get_capture_position */
++    (void)stream;
++    (void)frames;
++    (void)time;
++    return retval;
++#endif
+     if (stream->get_capture_position == NULL) return retval;
+     int64_t halFrames, halTime;
+     retval = Stream::analyzeStatus("get_capture_position",
