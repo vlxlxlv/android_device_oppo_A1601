@@ -135,3 +135,8 @@ firmware_directories /vendor/etc/firmware/
 /dev/CAM_CAL_DRV1          0660 media camera
 /dev/Vcodec                0660 media camera
 /dev/MTK_SMI               0660 media camera
+
+# Camera ISP/EEPROM
+/dev/devmap               0660 media camera
+/dev/CAM_CAL_DRV_3L8      0660 media camera
+/dev/kd_camera_hw_bus2    0660 media camera
