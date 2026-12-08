@@ -142,3 +142,4 @@ BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := false
 include device/mediatek/sepolicy/sepolicy.mk
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 BOARD_PLAT_PRIVATE_SEPOLICY_DIR += $(DEVICE_PATH)/sepolicy/private
+BUILD_BROKEN_DUP_RULES := true
