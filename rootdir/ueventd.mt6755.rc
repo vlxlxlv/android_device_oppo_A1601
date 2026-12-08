@@ -140,3 +140,7 @@ firmware_directories /vendor/etc/firmware/
 /dev/devmap               0660 media camera
 /dev/CAM_CAL_DRV_3L8      0660 media camera
 /dev/kd_camera_hw_bus2    0660 media camera
+/dev/m_als_misc               0660 system system
+/dev/m_ps_misc               0660 system system
+/dev/m_mag_misc               0660 system system
+/dev/m_gyro_misc               0660 system system
